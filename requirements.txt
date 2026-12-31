@@ -1,0 +1,11 @@
+requests
+PyMySQL
+cryptography
+python-dotenv
+pandas
+jupyterlab
+xlrd
+matplotlib
+seaborn
+streamlit
+plotly

@@ -1,0 +1,6 @@
+prioritas,partner,hs_code,nilai,pertumbuhan,konsistensi,kelengkapan,produk,skor_rata,skor_berbobot,peringkat,cluster,catatan_kebijakan
+1,China,1516,1084189444.3733332,0.8821471603125786,1.0,1.0,"Animal, vegetable or microbial fats and oils and their fractions, partly or wholly hydrogenated, inter-esterified, re-esterified or elaidinised, whether or not refined, but not further prepared",98.38780918727916,98.13162544169612,2,3,
+2,South Korea,8507,497361483.07,2.450423660309461,1.0,1.0,"Electric accumulators, including separators therefor; whether or not rectangular (including square)",98.03445229681978,97.5309187279152,3,2,
+3,United States,8543,938440618.1366668,0.9605457462583252,0.8,1.0,"Electrical machines and apparatus; having individual functions, not specified or included elsewhere in this chapter",94.65547703180214,94.36395759717314,4,2,
+4,India,1804,248660741.63,0.4045819464448208,1.0,1.0,"Cocoa; butter, fat and oil",94.41254416961132,92.9196113074205,5,3,
+5,South Korea,7601,95761368.46333332,2.39825170630459,1.0,1.0,Aluminium; unwrought,93.39664310954063,91.05565371024736,6,2,

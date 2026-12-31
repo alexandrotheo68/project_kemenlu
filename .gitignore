@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+data/Dataset/
+*.zip
+*.xls
