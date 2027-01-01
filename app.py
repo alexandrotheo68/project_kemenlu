@@ -628,7 +628,14 @@ def chat_melayang(nama_halaman):
     with st.container(key="apung"):
         with st.popover("💬 Tanya AI"):
             st.caption(f"Sedang di: {nama_halaman}. Jawaban AI bisa salah.")
-            kotak = st.container(height=330)
+            ukuran = st.radio("Ukuran kotak", ["Kecil", "Sedang", "Besar", "Lebar penuh"], index=1,
+                              horizontal=True, key="ukuran_chat")
+            lebar, tinggi = {"Kecil": ("360px", 220), "Sedang": ("460px", 330),
+                             "Besar": ("680px", 480), "Lebar penuh": ("94vw", 520)}[ukuran]
+            st.markdown(f"""<style>[data-testid="stPopoverBody"] {{width: min({lebar}, 94vw) !important;
+                max-width: 94vw !important; max-height: 85vh !important;}}</style>""",
+                        unsafe_allow_html=True)
+            kotak = st.container(height=tinggi)
             q = st.chat_input("Tanya soal halaman ini", key="tanya_apung")
             for m in ss.get("chat", [])[-6:]:
                 kotak.chat_message(m["role"]).markdown(m["content"])
