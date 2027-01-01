@@ -3,32 +3,32 @@
 Technical Test Magang 2027, posisi Analytic Engineer, Kementerian Luar Negeri RI.
 Disusun oleh Alexandro Theo.
 
-**Aplikasi online:** _(isi link Streamlit)_
+**Aplikasi online:** https://eksporlens.streamlit.app/
 
 ## 1. Masalah
 
 Instansi pemerintah perlu mengetahui negara dan komoditas yang berpotensi dikembangkan sebagai pasar ekspor Indonesia. Proyek ini membangun alur yang bisa dipakai ulang: akuisisi, penyimpanan, pembersihan, analisis, dashboard, dan asisten AI.
 
-| Parameter | Nilai |
-|---|---|
-| Reporter | Indonesia |
-| Partner | China, Jepang, India, Amerika Serikat, Korea Selatan |
-| Periode | 2020–2025 |
-| Arus | Ekspor dan impor |
-| Produk | HS 4 digit |
-| Sumber | API UN Comtrade |
+| Parameter | Nilai                                                |
+| --------- | ---------------------------------------------------- |
+| Reporter  | Indonesia                                            |
+| Partner   | China, Jepang, India, Amerika Serikat, Korea Selatan |
+| Periode   | 2020–2025                                            |
+| Arus      | Ekspor dan impor                                     |
+| Produk    | HS 4 digit                                           |
+| Sumber    | API UN Comtrade                                      |
 
 ## 2. Hasil utama
 
 Perdagangan 2025 dengan lima negara tersebut: ekspor US$144,1 miliar, impor US$127,6 miliar, surplus US$16,5 miliar. Angka ini bukan total perdagangan Indonesia ke seluruh dunia.
 
-| Prioritas | Negara | Produk (HS) | Skor | Pangsa di impor negara itu (2024) | Arah |
-|---|---|---|---|---|---|
-| 1 | China | Lemak/minyak olahan (1516) | 98,4 | 83,4% | Dipertahankan |
-| 2 | Korea Selatan | Baterai/akumulator (8507) | 98,0 | 11,2% | Dikembangkan |
-| 3 | Amerika Serikat | Mesin listrik (8543) | 94,7 | 6,0% | Dikembangkan |
-| 4 | India | Lemak/minyak kakao (1804) | 94,4 | 102,8%* | Dipertahankan |
-| 5 | Korea Selatan | Aluminium belum ditempa (7601) | 93,4 | 1,4% | Dikembangkan |
+| Prioritas | Negara          | Produk (HS)                    | Skor | Pangsa di impor negara itu (2024) | Arah          |
+| --------- | --------------- | ------------------------------ | ---- | --------------------------------- | ------------- |
+| 1         | China           | Lemak/minyak olahan (1516)     | 98,4 | 83,4%                             | Dipertahankan |
+| 2         | Korea Selatan   | Baterai/akumulator (8507)      | 98,0 | 11,2%                             | Dikembangkan  |
+| 3         | Amerika Serikat | Mesin listrik (8543)           | 94,7 | 6,0%                              | Dikembangkan  |
+| 4         | India           | Lemak/minyak kakao (1804)      | 94,4 | 102,8%\*                          | Dipertahankan |
+| 5         | Korea Selatan   | Aluminium belum ditempa (7601) | 93,4 | 1,4%                              | Dikembangkan  |
 
 \* Lebih dari 100% karena pencatatan dua negara berbeda.
 
@@ -106,11 +106,11 @@ Dataset pembanding dari Kemlu tidak disertakan di repositori. Untuk bagian penco
 
 ### Skema database
 
-| Tabel | Isi |
-|---|---|
-| `trade_data` | reporter, partner, hs_code, produk, year, trade_flow, trade_value, source, retrieved_at |
-| `acquisition_log` | run_id, logged_at, partner, year, trade_flow, status, row_count, message |
-| `export_summary` | ekspor per negara × produk, satu kolom per tahun, tahun_tersedia |
+| Tabel             | Isi                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `trade_data`      | reporter, partner, hs_code, produk, year, trade_flow, trade_value, source, retrieved_at |
+| `acquisition_log` | run_id, logged_at, partner, year, trade_flow, status, row_count, message                |
+| `export_summary`  | ekspor per negara × produk, satu kolom per tahun, tahun_tersedia                        |
 
 Detail ada di `sql/schema.sql`. Nilai dalam US$, waktu dalam UTC.
 
@@ -128,12 +128,12 @@ Pencocokan dengan dataset Kemlu (2021–2024): 88,5% cocok (selisih maksimal 1%)
 
 ### Skor prioritas
 
-| Indikator | Cara hitung | Pengaruh |
-|---|---|---|
-| Nilai ekspor | rata-rata 2023–2025 | pasar yang besar naik peringkat |
-| Pertumbuhan | pertumbuhan rata-rata per tahun | yang tumbuh cepat naik |
-| Konsistensi | proporsi tahun yang naik | lonjakan sesaat tertahan |
-| Kelengkapan | tahun tersedia / 6 | data bolong turun |
+| Indikator    | Cara hitung                     | Pengaruh                        |
+| ------------ | ------------------------------- | ------------------------------- |
+| Nilai ekspor | rata-rata 2023–2025             | pasar yang besar naik peringkat |
+| Pertumbuhan  | pertumbuhan rata-rata per tahun | yang tumbuh cepat naik          |
+| Konsistensi  | proporsi tahun yang naik        | lonjakan sesaat tertahan        |
+| Kelengkapan  | tahun tersedia / 6              | data bolong turun               |
 
 Tiga indikator pertama diubah menjadi percentile rank. Bobot patokan 25% per indikator. Pembanding 35/30/25/10 menghasilkan top 5 dan top 10 yang sama.
 
@@ -144,25 +144,25 @@ Tiga indikator pertama diubah menjadi percentile rank. Bobot patokan 25% per ind
 - **Parameter:** k diuji 2–6, `n_init=20`, `random_state=42`.
 - **Evaluasi:** silhouette score (terpilih k=4, sekitar 0,3) dan kestabilan antar seed.
 
-| Kelompok | Jumlah | Ciri |
-|---|---|---|
-| Kecil dan jalan di tempat | 257 | nilai kecil, hampir tidak tumbuh |
-| Tumbuh konsisten | 159 | tumbuh cukup cepat, sering naik |
-| Besar dan stabil | 126 | nilai besar, fluktuasi kecil |
-| Tumbuh sangat cepat, naik turun | 24 | pertumbuhan tinggi, fluktuatif |
+| Kelompok                        | Jumlah | Ciri                             |
+| ------------------------------- | ------ | -------------------------------- |
+| Kecil dan jalan di tempat       | 257    | nilai kecil, hampir tidak tumbuh |
+| Tumbuh konsisten                | 159    | tumbuh cukup cepat, sering naik  |
+| Besar dan stabil                | 126    | nilai besar, fluktuasi kecil     |
+| Tumbuh sangat cepat, naik turun | 24     | pertumbuhan tinggi, fluktuatif   |
 
 Silhouette 0,3 berarti pemisahan antar kelompok lemah.
 
 ### Uji konsistensi
 
-| Skenario | Top 5 tetap | Top 10 tetap | Penjelasan |
-|---|---|---|---|
-| Data 2025 tidak ada | 5 | 5 | peringkat bawah peka terhadap tahun terakhir |
-| Satu nilai naik 100% (peringkat 6) | 4 | 10 | naik ke peringkat 4 |
-| Tanpa nilai ekspor | 2 | 4 | indikator paling berpengaruh |
-| Tanpa pertumbuhan | 4 | 7 | pengaruh sedang |
-| Tanpa konsistensi | 4 | 8 | pengaruh kecil |
-| Tanpa kelengkapan | 5 | 10 | hampir semua data sudah lengkap |
+| Skenario                           | Top 5 tetap | Top 10 tetap | Penjelasan                                   |
+| ---------------------------------- | ----------- | ------------ | -------------------------------------------- |
+| Data 2025 tidak ada                | 5           | 5            | peringkat bawah peka terhadap tahun terakhir |
+| Satu nilai naik 100% (peringkat 6) | 4           | 10           | naik ke peringkat 4                          |
+| Tanpa nilai ekspor                 | 2           | 4            | indikator paling berpengaruh                 |
+| Tanpa pertumbuhan                  | 4           | 7            | pengaruh sedang                              |
+| Tanpa konsistensi                  | 4           | 8            | pengaruh kecil                               |
+| Tanpa kelengkapan                  | 5           | 10           | hampir semua data sudah lengkap              |
 
 Kesimpulan: top 5 cukup stabil terhadap bobot dan hilangnya tahun terakhir, tetapi bergantung pada indikator nilai ekspor.
 
@@ -179,11 +179,11 @@ Halaman: Ringkasan, Tren ekspor, Potensi ekspor (bobot bisa diubah), Pengelompok
 
 ### Kesalahan yang ditemukan saat pengujian
 
-| Temuan | Penyebab | Perbaikan |
-|---|---|---|
-| Pertumbuhan tampil "2.450423660309461", mudah dibaca 2,45% padahal 245% | angka mentah dikirim ke AI | angka diformat sebelum dikirim |
-| Menjawab "Data tidak ada" saat diminta menjelaskan grafik | isi grafik tidak dikirim | isi grafik tiap halaman disertakan |
-| Gagal menjawab (`ReadTimeout`) | server lambat, batas waktu pendek | jawaban dialirkan, ada model dan ringkasan cadangan |
+| Temuan                                                                  | Penyebab                          | Perbaikan                                           |
+| ----------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------- |
+| Pertumbuhan tampil "2.450423660309461", mudah dibaca 2,45% padahal 245% | angka mentah dikirim ke AI        | angka diformat sebelum dikirim                      |
+| Menjawab "Data tidak ada" saat diminta menjelaskan grafik               | isi grafik tidak dikirim          | isi grafik tiap halaman disertakan                  |
+| Gagal menjawab (`ReadTimeout`)                                          | server lambat, batas waktu pendek | jawaban dialirkan, ada model dan ringkasan cadangan |
 
 AI tetap bisa salah. Cocokkan angka penting dengan tabel di dashboard.
 
@@ -199,10 +199,10 @@ AI tetap bisa salah. Cocokkan angka penting dengan tabel di dashboard.
 
 Claude dipakai sebagai teman diskusi untuk mencari ide dan memahami proses, serta membantu rancangan, penulisan kode, pengujian, dan dokumentasi.
 
-| Tujuan | Contoh permintaan |
-|---|---|
-| Menentukan tahapan | "Bantu saya menentukan tahapan analisis potensi ekspor, mulai dari akuisisi data, EDA, ETL, skor prioritas, sampai dashboard, beserta saran metode dan tujuan tiap tahap." |
-| Memahami konsep | "Jelaskan CAGR, percentile rank, K-Means, silhouette score, dan uji skenario dengan bahasa sederhana serta contoh." |
-| Memahami kode dan hasil | "Jelaskan tujuan, proses, dan output tiap code cell, serta poin yang perlu saya bahas agar bisa menyusun interpretasi sendiri." |
+| Tujuan                  | Contoh permintaan                                                                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Menentukan tahapan      | "Bantu saya menentukan tahapan analisis potensi ekspor, mulai dari akuisisi data, EDA, ETL, skor prioritas, sampai dashboard, beserta saran metode dan tujuan tiap tahap." |
+| Memahami konsep         | "Jelaskan CAGR, percentile rank, K-Means, silhouette score, dan uji skenario dengan bahasa sederhana serta contoh."                                                        |
+| Memahami kode dan hasil | "Jelaskan tujuan, proses, dan output tiap code cell, serta poin yang perlu saya bahas agar bisa menyusun interpretasi sendiri."                                            |
 
 Gemini dipakai sebagai model di fitur chatbot. Rincian tujuan, bagian yang dibantu, verifikasi, dan perubahan ada di `AI_LOG.md`.
