@@ -197,4 +197,12 @@ AI tetap bisa salah. Cocokkan angka penting dengan tabel di dashboard.
 
 ## 12. Penggunaan AI dalam pengerjaan
 
-Claude dipakai untuk membantu rancangan, penulisan kode, pengujian, dan dokumentasi. Gemini dipakai sebagai model di fitur chatbot. Rincian tujuan, bagian yang dibantu, verifikasi, dan perubahan ada di `AI_LOG.md`.
+Claude dipakai sebagai teman diskusi untuk mencari ide dan memahami proses, serta membantu rancangan, penulisan kode, pengujian, dan dokumentasi.
+
+| Tujuan | Contoh permintaan |
+|---|---|
+| Menentukan tahapan | "Bantu saya menentukan tahapan analisis potensi ekspor, mulai dari akuisisi data, EDA, ETL, skor prioritas, sampai dashboard, beserta saran metode dan tujuan tiap tahap." |
+| Memahami konsep | "Jelaskan CAGR, percentile rank, K-Means, silhouette score, dan uji skenario dengan bahasa sederhana serta contoh." |
+| Memahami kode dan hasil | "Jelaskan tujuan, proses, dan output tiap code cell, serta poin yang perlu saya bahas agar bisa menyusun interpretasi sendiri." |
+
+Gemini dipakai sebagai model di fitur chatbot. Rincian tujuan, bagian yang dibantu, verifikasi, dan perubahan ada di `AI_LOG.md`.
