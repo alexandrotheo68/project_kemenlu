@@ -1,0 +1,8 @@
+-r requirements.txt
+PyMySQL
+cryptography
+jupyterlab
+xlrd
+matplotlib
+seaborn
+scikit-learn

@@ -556,8 +556,11 @@ def cadangan(tanya):
 
 def tanya_ai(riwayat, data):
     kunci = os.getenv("GEMINI_API_KEY")
-    if not kunci and (Path(__file__).parent / ".streamlit" / "secrets.toml").exists():
-        kunci = st.secrets.get("GEMINI_API_KEY")
+    if not kunci:
+        try:  # di Streamlit Cloud key disimpan di menu Secrets
+            kunci = st.secrets["GEMINI_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            pass
     if not kunci:
         yield cadangan(riwayat[-1]["content"])
         return
